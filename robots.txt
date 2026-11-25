@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://techartmedia.in/sitemap.xml
