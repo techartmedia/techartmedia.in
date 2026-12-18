@@ -10,12 +10,18 @@
   <meta name="author" content="Durvesh Bhavsar, TechArtMedia">
   <link rel="canonical" href="https://techartmedia.in/contact.html">
 
-  <!-- Open Graph -->
+  <!-- Open Graph & Social Share Previews -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://techartmedia.in/contact.html">
+  <meta property="og:site_name" content="TechArtMedia">
   <meta property="og:title" content="Contact TechArtMedia | Studio Office & WhatsApp Direct">
   <meta property="og:description" content="Reach out directly to Founder Durvesh Bhavsar. Office in Indira Nagar Annex, Nashik. WhatsApp +91 8087084597.">
-  <meta property="og:image" content="assets/brand-logo-banner.jpg">
+  <meta property="og:image" content="https://techartmedia.in/assets/brand-logo-banner.jpg">
+  <meta property="og:image:alt" content="TechArtMedia Creative Agency Banner">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Contact TechArtMedia | Studio Office & WhatsApp Direct">
+  <meta name="twitter:description" content="Reach out directly to Founder Durvesh Bhavsar. Office in Indira Nagar Annex, Nashik. WhatsApp +91 8087084597.">
+  <meta name="twitter:image" content="https://techartmedia.in/assets/brand-logo-banner.jpg">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="assets/logo.png">
@@ -439,6 +445,30 @@
     </div>
   </section>
 
+  <!-- Consultation Form Confirmation Modal (Mobile Popup Fallback) -->
+  <div id="formSuccessModal" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-[1000] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="formSuccessTitle">
+    <div class="bg-white rounded-2xl border border-zinc-200 max-w-md w-full p-6 sm:p-8 shadow-2xl text-center space-y-5">
+      <div class="w-14 h-14 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center mx-auto">
+        <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+      </div>
+      <div>
+        <h3 id="formSuccessTitle" class="text-xl font-extrabold text-zinc-950">Inquiry Ready for WhatsApp</h3>
+        <p class="text-xs sm:text-sm text-zinc-600 mt-2 leading-relaxed">
+          Your project details have been prepared for <strong>Durvesh Bhavsar</strong>. If WhatsApp did not open automatically, tap the button below.
+        </p>
+      </div>
+      <div class="space-y-3 pt-1">
+        <a id="modalWhatsappLink" href="https://wa.me/918087084597" target="_blank" rel="noopener noreferrer" class="w-full btn-whatsapp-luxury py-3.5 text-xs sm:text-sm font-bold flex items-center justify-center space-x-2">
+          <i data-lucide="message-circle" class="w-4 h-4"></i>
+          <span>Open WhatsApp Chat Now</span>
+        </a>
+        <button id="closeSuccessModalBtn" type="button" class="w-full btn-outline-clean py-2.5 text-xs font-bold text-zinc-600">
+          Close Window
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Actions Container -->
   <div class="floating-actions-container">
     <button id="backToTopBtn" class="floating-back-to-top" aria-label="Back to Top">
@@ -504,12 +534,12 @@
         <div class="lg:col-span-2 space-y-3">
           <div class="text-[11px] font-mono uppercase tracking-wider text-zinc-400 font-bold">Disciplines</div>
           <ul class="space-y-2 text-xs text-zinc-400">
-            <li><a href="services.html" class="hover:text-white transition-colors">Model Reels</a></li>
-            <li><a href="services.html" class="hover:text-white transition-colors">Meta Ads</a></li>
-            <li><a href="services.html" class="hover:text-white transition-colors">Brand Design</a></li>
-            <li><a href="services.html" class="hover:text-white transition-colors">Web Development</a></li>
-            <li><a href="services.html" class="hover:text-white transition-colors">Software & ERP</a></li>
-            <li><a href="services.html" class="hover:text-white transition-colors">Print Packaging</a></li>
+            <li><a href="services.html#digital" class="hover:text-white transition-colors">Model Reels</a></li>
+            <li><a href="services.html#digital" class="hover:text-white transition-colors">Meta Ads</a></li>
+            <li><a href="services.html#design" class="hover:text-white transition-colors">Brand Design</a></li>
+            <li><a href="services.html#development" class="hover:text-white transition-colors">Web Development</a></li>
+            <li><a href="services.html#development" class="hover:text-white transition-colors">Software & ERP</a></li>
+            <li><a href="services.html#design" class="hover:text-white transition-colors">Print Packaging</a></li>
           </ul>
         </div>
 

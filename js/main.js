@@ -1,10 +1,64 @@
 /**
  * TechArtMedia Studio — Official Interactive Engine
  * Handles: Multi-page active navigation, scroll progress, scroll reveal animations,
- * contact funnel WhatsApp dispatch, floating actions, and mobile drawer.
+ * contact funnel WhatsApp dispatch, floating actions, mobile drawer, and opt-in analytics.
  */
 
+// Optional Analytics & Pixel Configuration (paste your live IDs to activate)
+const TECHART_TRACKING = {
+  ga4Id: '',        // e.g. 'G-XXXXXXXXXX'
+  metaPixelId: ''   // e.g. '123456789012345'
+};
+
+function initTracking() {
+  if (TECHART_TRACKING.ga4Id) {
+    const gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(TECHART_TRACKING.ga4Id)}`;
+    document.head.appendChild(gaScript);
+
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', TECHART_TRACKING.ga4Id);
+  }
+
+  if (TECHART_TRACKING.metaPixelId) {
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', TECHART_TRACKING.metaPixelId);
+    window.fbq('track', 'PageView');
+  }
+}
+
+function trackAgencyEvent(gaEvent, fbEvent, details = {}) {
+  if (typeof window.gtag === 'function' && TECHART_TRACKING.ga4Id) {
+    window.gtag('event', gaEvent, details);
+  }
+  if (typeof window.fbq === 'function' && TECHART_TRACKING.metaPixelId) {
+    window.fbq('track', fbEvent, details);
+  }
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+  initTracking();
+
+  // Track outbound WhatsApp clicks across the site
+  document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+    link.addEventListener('click', () => {
+      trackAgencyEvent('whatsapp_click', 'Contact', {
+        source_page: window.location.pathname || '/',
+        label: link.textContent.trim().slice(0, 60)
+      });
+    });
+  });
+
   // 1. Initialize Lucide Icons
   if (window.lucide) {
     window.lucide.createIcons();
@@ -140,6 +194,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const contactForm = document.getElementById('contactForm');
   const formSuccessModal = document.getElementById('formSuccessModal');
   const closeSuccessModalBtn = document.getElementById('closeSuccessModalBtn');
+  const modalWhatsappLink = document.getElementById('modalWhatsappLink');
+
+  function closeSuccessModal() {
+    if (!formSuccessModal) return;
+    formSuccessModal.classList.add('hidden');
+    formSuccessModal.classList.remove('flex');
+  }
 
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
@@ -171,6 +232,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const waUrl = `https://wa.me/918087084597?text=${waText}`;
 
+      if (modalWhatsappLink) {
+        modalWhatsappLink.setAttribute('href', waUrl);
+      }
+
       // Show Confirmation Modal if present
       if (formSuccessModal) {
         formSuccessModal.classList.remove('hidden');
@@ -184,6 +249,8 @@ document.addEventListener('DOMContentLoaded', () => {
         localStorage.setItem('tam_leads', JSON.stringify(stored));
       } catch (err) {}
 
+      trackAgencyEvent('generate_lead', 'Lead', { service });
+
       // Trigger WhatsApp window
       setTimeout(() => {
         window.open(waUrl, '_blank');
@@ -194,9 +261,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (closeSuccessModalBtn && formSuccessModal) {
-    closeSuccessModalBtn.addEventListener('click', () => {
-      formSuccessModal.classList.add('hidden');
-      formSuccessModal.classList.remove('flex');
+    closeSuccessModalBtn.addEventListener('click', closeSuccessModal);
+    formSuccessModal.addEventListener('click', (e) => {
+      if (e.target === formSuccessModal) closeSuccessModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !formSuccessModal.classList.contains('hidden')) {
+        closeSuccessModal();
+      }
     });
   }
 
@@ -260,17 +332,26 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // Handle URL hash or query parameters on load (e.g., services.html#design, services.html?pillar=digital)
-  if (pillarTabs.length) {
+  // Handle URL hash or query parameters on load and hashchange (e.g., services.html#design)
+  function applyPillarFromUrl() {
+    if (!pillarTabs.length) return;
     const urlParams = new URLSearchParams(window.location.search);
     const paramPillar = urlParams.get('pillar') || urlParams.get('filter');
     const hashPillar = window.location.hash ? window.location.hash.replace('#', '').toLowerCase() : '';
-    
     const validPillars = ['design', 'digital', 'development'];
-    const initialFilter = paramPillar || (validPillars.includes(hashPillar) ? hashPillar : 'all');
-    
-    if (initialFilter && initialFilter !== 'all') {
-      filterServicesByPillar(initialFilter);
+    const targetFilter = paramPillar || (validPillars.includes(hashPillar) ? hashPillar : 'all');
+
+    if (targetFilter && targetFilter !== 'all') {
+      filterServicesByPillar(targetFilter);
+      const servicesSection = document.getElementById('services');
+      if (servicesSection && validPillars.includes(hashPillar)) {
+        servicesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
+  }
+
+  if (pillarTabs.length) {
+    applyPillarFromUrl();
+    window.addEventListener('hashchange', applyPillarFromUrl);
   }
 });
