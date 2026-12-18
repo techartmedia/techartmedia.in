@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Not Found | TechArtMedia • techartmedia.in</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#ea580c">
+
+  <!-- Smart Clean-URL & Legacy Link Redirect Helper -->
+  <script>
+    (function () {
+      var p = window.location.pathname.replace(/\/+$/, '').toLowerCase();
+      var redirects = {
+        '/about': '/about.html',
+        '/services': '/services.html',
+        '/packages': '/packages.html',
+        '/pricing': '/packages.html',
+        '/pricing.html': '/packages.html',
+        '/contact': '/contact.html'
+      };
+      if (redirects[p]) {
+        window.location.replace(redirects[p] + window.location.search + window.location.hash);
+      }
+    })();
+  </script>
+
+  <!-- Favicon & Manifest -->
+  <link rel="icon" type="image/png" href="/assets/logo.png">
+  <link rel="apple-touch-icon" href="/assets/logo.png">
+  <link rel="manifest" href="/manifest.json">
+
+  <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="/css/custom.css">
+</head>
+
+<body class="bg-white text-zinc-900 font-sans antialiased min-h-screen flex flex-col justify-between">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-zinc-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <a href="/index.html" class="flex items-center space-x-3.5 group">
+        <img src="/assets/techartmedia_logo.jpeg" alt="TechArtMedia Logo" class="h-10 w-auto object-contain rounded">
+        <div class="flex flex-col">
+          <span class="font-extrabold text-xl tracking-tight text-zinc-950">TechArtMedia</span>
+          <span class="text-[9px] uppercase font-mono tracking-widest text-zinc-500 font-bold -mt-0.5">Design • Digital • Dev</span>
+        </div>
+      </a>
+      <a href="/index.html" class="btn-primary-dark px-4 py-2.5 text-xs font-bold">Back to Home</a>
+    </div>
+  </header>
+
+  <!-- 404 Content -->
+  <main class="flex-1 flex items-center justify-center py-20 px-4 clean-grid-subtle">
+    <div class="max-w-2xl w-full luxury-card p-8 sm:p-12 bg-white text-center space-y-6">
+      <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-orange-50 border border-orange-200 text-orange-700 text-xs font-mono font-bold uppercase tracking-wider">
+        <span>Error 404</span>
+      </div>
+      <h1 class="text-3xl sm:text-5xl font-extrabold text-zinc-950 tracking-tight">
+        Page Not Found
+      </h1>
+      <p class="text-sm sm:text-base text-zinc-600 leading-relaxed max-w-lg mx-auto">
+        The link you visited has moved or does not exist on <strong>techartmedia.in</strong>. Use any of the quick links below to continue exploring our agency.
+      </p>
+
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-xs font-bold">
+        <a href="/index.html" class="btn-outline-clean py-3 px-4 text-center">Home</a>
+        <a href="/services.html" class="btn-outline-clean py-3 px-4 text-center">Services (8)</a>
+        <a href="/packages.html" class="btn-outline-clean py-3 px-4 text-center">Packages</a>
+        <a href="/contact.html" class="btn-outline-clean py-3 px-4 text-center">Contact</a>
+      </div>
+
+      <div class="pt-4 border-t border-zinc-100">
+        <a href="https://wa.me/918087084597?text=Hi%20Durvesh,%20I%20was%20browsing%20techartmedia.in%20and%20would%20like%20to%20connect." target="_blank" rel="noopener noreferrer" class="btn-whatsapp-luxury px-6 py-3.5 text-xs font-bold inline-flex items-center space-x-2">
+          <span>Chat on WhatsApp (+91 8087084597)</span>
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <!-- Minimal Footer -->
+  <footer class="bg-zinc-950 text-zinc-400 py-8 text-xs border-t border-zinc-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[11px]">
+      <div>© 2026 TechArtMedia • Indira Nagar Annex, Nashik</div>
+      <a href="https://techartmedia.in" class="powered-by-badge">
+        <span class="w-1.5 h-1.5 rounded-full bg-orange-500"></span>
+        <span>Powered by TechArtMedia</span>
+      </a>
+    </div>
+  </footer>
+
+</body>
+</html>

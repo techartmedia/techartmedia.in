@@ -1,0 +1,17 @@
+{
+  "name": "TechArtMedia — Creative & Digital Marketing Agency",
+  "short_name": "TechArtMedia",
+  "description": "Independent creative agency & digital studio in Nashik specializing in brand design, model-featured reels, Meta ads, and modern web development.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ea580c",
+  "icons": [
+    {
+      "src": "/assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
